@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Krystian Hernas — Software Engineer</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Software Engineer — Modern C++, Python, Linux Systems, and AI-Assisted Workflows.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://krystianhernas.github.io/cv/">
+  <meta property="og:title" content="Krystian Hernas — Software Engineer">
+  <meta property="og:description" content="Software Engineer — Modern C++, Python, Linux Systems, and AI-Assisted Workflows.">
   <link id="favicon" rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,7 +26,11 @@
     <header class="header">
       <h1 class="name">Krystian Hernas</h1>
       <p class="contact-line">
-        <a href="mailto:krystian.hernas@gmail.com">krystian.hernas@gmail.com</a>
+        <a id="email-link" href="#" aria-label="Email"><noscript>Enable JavaScript to view email</noscript></a>
+        <span aria-hidden="true">&bull;</span>
+        <a href="https://www.linkedin.com/in/krystian-hernas-v2" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <span aria-hidden="true">&bull;</span>
+        <a href="https://github.com/KrystianHernas" target="_blank" rel="noopener noreferrer">GitHub</a>
       </p>
     </header>
 
@@ -137,6 +147,16 @@
       const nextTheme = document.body.classList.contains('light') ? 'dark' : 'light';
       applyTheme(nextTheme);
     });
+
+    (function hydrateEmail() {
+      const link = document.getElementById('email-link');
+      if (!link) return;
+      const user = ['krystian', 'hernas'].join('.');
+      const domain = ['gmail', 'com'].join('.');
+      const addr = user + '@' + domain;
+      link.href = 'mailto:' + addr;
+      link.textContent = addr;
+    })();
 
     (function renderPngFavicon() {
       const link = document.getElementById('favicon');
