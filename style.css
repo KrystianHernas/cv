@@ -1,0 +1,426 @@
+:root {
+  --bg: #0f0f0f;
+  --text-main: #ededed;
+  --text-body: #c4c4c4;
+  --text-muted: #9a9a9a;
+  --border: #303030;
+  --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+body.light {
+  --bg: #fafafa;
+  --text-main: #111111;
+  --text-body: #333333;
+  --text-muted: #595959;
+  --border: #d4d4d4;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--sans);
+  background-color: var(--bg);
+  color: var(--text-body);
+  line-height: 1.6;
+  font-size: 14.5px;
+  padding: 2rem 1.25rem 4rem;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+/* Minimal Top Utility Bar */
+.top-nav {
+  max-width: 700px;
+  margin: 0 auto 2rem auto;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.top-nav button {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.35rem 0.65rem;
+  font-family: inherit;
+  font-size: inherit;
+  color: var(--text-body);
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.top-nav button:hover {
+  color: var(--text-main);
+  border-color: var(--text-muted);
+}
+
+.top-nav button:focus-visible,
+.contact-line a:focus-visible {
+  outline: 2px solid var(--text-main);
+  outline-offset: 2px;
+}
+
+/* Single-Column Layout */
+.resume-container {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* Header */
+.header {
+  margin-bottom: 0.5rem;
+}
+
+.name {
+  font-family: var(--sans);
+  font-size: 1.65rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+  line-height: 1.2;
+}
+
+.contact-line {
+  margin-top: 0.4rem;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--text-body);
+}
+
+.contact-line a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-underline-offset: 3px;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+.contact-line a:hover {
+  color: var(--text-main);
+  text-decoration-color: var(--text-main);
+}
+
+.contact-line span {
+  margin: 0 0.4rem;
+  color: var(--text-muted);
+}
+
+/* Sections */
+.section {
+  padding-top: 1.5rem;
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.section-title {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.entry + .entry {
+  margin-top: 1.35rem;
+}
+
+.row-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.org-name {
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.role-title {
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--text-main);
+}
+
+.degree-title {
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--text-main);
+}
+
+.location,
+.dates {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.degree-block {
+  margin-top: 0.5rem;
+}
+
+.degree-block + .degree-block {
+  margin-top: 0.85rem;
+}
+
+.thesis {
+  margin-top: 0.25rem;
+  font-size: 14.5px;
+  color: var(--text-body);
+}
+
+/* Bullet Lists */
+.bullet-list {
+  list-style: disc;
+  padding-left: 1.25rem;
+  margin-top: 0.55rem;
+}
+
+.bullet-list li {
+  margin-bottom: 0.4rem;
+  text-align: left;
+  font-size: 14.5px;
+  color: var(--text-body);
+}
+
+.bullet-list li::marker {
+  color: var(--text-muted);
+}
+
+.bullet-list li:last-child {
+  margin-bottom: 0;
+}
+
+.bullet-list li strong {
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+strong.nowrap {
+  white-space: nowrap;
+}
+
+/* Technical Skills */
+.skills-list {
+  list-style: none;
+  padding: 0;
+  text-align: left;
+}
+
+.skills-list li {
+  font-size: 14.5px;
+  color: var(--text-body);
+  margin-bottom: 0.45rem;
+}
+
+.skills-list li:last-child {
+  margin-bottom: 0;
+}
+
+.skills-list li strong {
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+  body {
+    padding: 1.25rem 1rem 2.5rem;
+  }
+
+  .top-nav {
+    margin-bottom: 1.5rem;
+  }
+
+  .row-between {
+    flex-wrap: wrap;
+    gap: 0.15rem 0.75rem;
+  }
+}
+
+/* ============================================================
+   Print / PDF Override — Classic 1-Page A4 Harvard Format
+   ============================================================ */
+@page {
+  size: A4;
+  margin: 11mm 14mm;
+}
+
+@media print {
+  body,
+  body.light {
+    font-family: "Times New Roman", Times, Georgia, serif !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    padding: 0 !important;
+    font-size: 10pt !important;
+    line-height: 1.28 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .resume-container {
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .header {
+    text-align: center !important;
+    margin-bottom: 0.65rem !important;
+  }
+
+  .name {
+    font-family: "Times New Roman", Times, Georgia, serif !important;
+    font-size: 22pt !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.01em !important;
+    color: #000000 !important;
+    line-height: 1.15 !important;
+    padding-bottom: 2pt !important;
+    border-bottom: 1.25pt solid #000000 !important;
+    margin-bottom: 3pt !important;
+  }
+
+  .contact-line {
+    font-family: "Times New Roman", Times, Georgia, serif !important;
+    font-size: 9.5pt !important;
+    color: #000000 !important;
+    margin-top: 0 !important;
+  }
+
+  .contact-line span {
+    margin: 0 0.35rem !important;
+  }
+
+  .section {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+    margin-bottom: 0.55rem !important;
+    border-top: none !important;
+  }
+
+  .section:last-child {
+    margin-bottom: 0 !important;
+  }
+
+  .section-title {
+    font-family: "Times New Roman", Times, Georgia, serif !important;
+    text-align: center !important;
+    font-size: 10.5pt !important;
+    font-weight: 700 !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+    color: #000000 !important;
+    margin-bottom: 0.25rem !important;
+  }
+
+  .entry {
+    margin-bottom: 0.45rem !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .entry:last-child {
+    margin-bottom: 0 !important;
+  }
+
+  .entry + .entry {
+    margin-top: 0 !important;
+  }
+
+  .org-name,
+  .role-title {
+    font-size: 10pt !important;
+    font-weight: 700 !important;
+    color: #000000 !important;
+  }
+
+  .degree-title {
+    font-size: 10pt !important;
+    font-weight: 400 !important;
+    color: #000000 !important;
+  }
+
+  .location,
+  .dates {
+    font-family: "Times New Roman", Times, Georgia, serif !important;
+    font-size: 9.5pt !important;
+    font-weight: 400 !important;
+    color: #000000 !important;
+  }
+
+  .degree-block {
+    margin-top: 0.15rem !important;
+    margin-bottom: 0.35rem !important;
+  }
+
+  .degree-block + .degree-block {
+    margin-top: 0.25rem !important;
+  }
+
+  .degree-block:last-child {
+    margin-bottom: 0 !important;
+  }
+
+  .thesis {
+    color: #000000 !important;
+    font-size: 10pt !important;
+    margin-top: 0.08rem !important;
+  }
+
+  .bullet-list {
+    padding-left: 1.5rem !important;
+    margin-top: 0.12rem !important;
+  }
+
+  .bullet-list li {
+    font-size: 10pt !important;
+    color: #000000 !important;
+    margin-bottom: 1.5pt !important;
+  }
+
+  .bullet-list li::marker {
+    color: #000000 !important;
+  }
+
+  .bullet-list li strong {
+    font-weight: 700 !important;
+    color: #000000 !important;
+  }
+
+  .skills-list li {
+    font-size: 10pt !important;
+    color: #000000 !important;
+    margin-bottom: 1.5pt !important;
+  }
+
+  .skills-list li:last-child {
+    margin-bottom: 0 !important;
+  }
+
+  .skills-list li strong {
+    font-weight: 700 !important;
+    color: #000000 !important;
+  }
+
+  a {
+    color: #000000 !important;
+    text-decoration: none !important;
+  }
+}

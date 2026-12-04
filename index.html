@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Krystian Hernas — Software Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="top-nav no-print">
+    <button id="theme-toggle" type="button">Light</button>
+    <button onclick="window.print()" type="button">Print PDF</button>
+  </div>
+
+  <main class="resume-container">
+    <header class="header">
+      <h1 class="name">Krystian Hernas</h1>
+      <p class="contact-line">
+        <a href="mailto:krystian.hernas@gmail.com">krystian.hernas@gmail.com</a>
+      </p>
+    </header>
+
+    <section class="section">
+      <h2 class="section-title">Experience</h2>
+
+      <article class="entry">
+        <div class="row-between">
+          <h3 class="org-name">SAMSUNG ELECTRONICS</h3>
+          <span class="location">Kraków</span>
+        </div>
+        <div class="row-between">
+          <p class="role-title">Software Engineer</p>
+          <span class="dates">03.2022 - PRESENT</span>
+        </div>
+        <ul class="bullet-list">
+          <li>Feature owner for <strong>10+ major</strong> and <strong>30+ minor</strong> backend features in modern C++, covering the full lifecycle: requirements gathering, design, implementation, and production maintenance.</li>
+          <li>Developed Python backend automation scripts and unit/integration test suites (GoogleTest), improving abnormal scenario ratio (<strong class="nowrap">58%&rarr;70%</strong>), function coverage (<strong class="nowrap">79%&rarr;100%</strong>), and branch coverage (<strong class="nowrap">68%&rarr;81%</strong>).</li>
+          <li>Diagnosed and resolved system-level and memory issues in Linux environments using GDB, UBSan, and ASan, catching and eliminating <strong>30+</strong> undefined behavior and memory defects before merge.</li>
+          <li>Built Python-based automation tools and custom AI agent workflows (unit-test generation, automated code review, multi-agent orchestration) integrating Claude Code, Codex, and Cline, accelerating feature delivery and reducing manual testing effort.</li>
+          <li>Optimized hot-path data structures executed millions of times per run - reducing array footprint by <strong>87%</strong> (<strong class="nowrap">522 KB&rarr;67 KB</strong>) via bit-packing and compact layouts, and eliminating dynamic allocations with custom static STL-like containers (e.g., static vector).</li>
+          <li>Conducted <strong>10+ code reviews/month</strong> enforcing memory safety, internal quality gates (SAM), and low cyclomatic complexity - refactoring complex modules to cut CC by up to <strong>50%</strong>.</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="row-between">
+          <h3 class="org-name">Wawel S. A.</h3>
+          <span class="location">Dobczyce</span>
+        </div>
+        <div class="row-between">
+          <p class="role-title">Junior Automation Engineer</p>
+          <span class="dates">07.2019 - 08.2021</span>
+        </div>
+        <ul class="bullet-list">
+          <li>Diagnosed and resolved hardware/software faults in industrial automation systems, minimizing production downtime.</li>
+          <li>Engineered upgrades, maintenance routines, and overhauls for ACP (Process Control &amp; Automation) equipment.</li>
+          <li>Participated in cross-functional engineering projects to integrate new automated production lines.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Education</h2>
+
+      <article class="entry">
+        <div class="row-between">
+          <h3 class="org-name">Akademia Górniczo-Hutnicza</h3>
+          <span class="location">Kraków</span>
+        </div>
+
+        <div class="degree-block">
+          <div class="row-between">
+            <p class="degree-title">M.Sc. Automatics and Robotics.</p>
+            <span class="dates">12.2021</span>
+          </div>
+          <p class="thesis">Thesis: Engineered a real-time 3D-print defect detection system on Raspberry Pi using Python, camera pipeline, and a custom-trained YOLOv3 model.</p>
+        </div>
+
+        <div class="degree-block">
+          <div class="row-between">
+            <p class="degree-title">B.Sc. Automatics and Robotics.</p>
+            <span class="dates">01.2020</span>
+          </div>
+          <p class="thesis">Thesis: Designed and built the suspension and control system for a mobile sapper robot.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Leadership and Activities</h2>
+
+      <article class="entry">
+        <div class="row-between">
+          <h3 class="org-name">New-Tech</h3>
+          <span class="location">Kraków</span>
+        </div>
+        <div class="row-between">
+          <p class="role-title">Team Leader</p>
+          <span class="dates">01.2019 - 01.2020</span>
+        </div>
+        <ul class="bullet-list">
+          <li>Leader of a 4-member team responsible for creating software and hardware for a sapper robot.</li>
+          <li>Developed Python software running on Raspberry Pi (Linux) to control motor drivers, process sensor data, and coordinate drivetrain operation.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Technical Skills</h2>
+      <ul class="skills-list">
+        <li><strong>Programming Languages:</strong> Modern C++ (C++11/14/17), Python, Bash</li>
+        <li><strong>Linux &amp; System-Level:</strong> Linux (Ubuntu, RHEL), Docker, Kubernetes, GDB, Core Dump Analysis, AddressSanitizer (ASan), Performance Profiling</li>
+        <li><strong>AI-Assisted Workflows:</strong> Claude Code, Codex, Cline, Gauss, AI-driven Code Review internal tools</li>
+        <li><strong>Testing &amp; Version Control:</strong> GoogleTest, Git, Perforce, CI/CD Workflows</li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    const toggleBtn = document.getElementById('theme-toggle');
+
+    function applyTheme(theme) {
+      const isLight = theme === 'light';
+      document.body.classList.toggle('light', isLight);
+      toggleBtn.textContent = isLight ? 'Dark' : 'Light';
+      localStorage.setItem('cv-theme', isLight ? 'light' : 'dark');
+    }
+
+    const savedTheme = localStorage.getItem('cv-theme') || 'dark';
+    applyTheme(savedTheme);
+
+    toggleBtn.addEventListener('click', () => {
+      const nextTheme = document.body.classList.contains('light') ? 'dark' : 'light';
+      applyTheme(nextTheme);
+    });
+  </script>
+</body>
+</html>
